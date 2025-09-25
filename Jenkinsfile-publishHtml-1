@@ -1,0 +1,17 @@
+pipeline {
+  agent { label 'windows' }
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '5'))
+  }
+  stages {
+    stage('Build') {
+      steps {
+        // Run Maven wrapper
+        bat '.\\mvnw clean install site surefire-report:report'
+        
+        // Show folder structure (Windows equivalent of `tree`)
+        bat 'tree /f'
+      }
+    }
+  }
+}
